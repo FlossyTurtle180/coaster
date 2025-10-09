@@ -25,6 +25,18 @@ namespace OpenRCT2::HybridRC
 {
     static constexpr TunnelGroup kTunnelGroup = TunnelGroup::Square;
 
+    static constexpr std::array<int8_t, 8> kLeftQuarterHelixSupportHeights = { 0, 0, 0, 0, 0, 0, 0, 0 };
+    static constexpr std::array<int8_t, 8> kRightQuarterHelixSupportHeights = { 0, 0, 0, 0, 0, 0, 0, 0 };
+    static constexpr std::array<int8_t, 8> kLeftQuarterBankedHelixSupportHeights = { 0, 0, 0, 0, 0, 0, 0, 0 };
+    static constexpr std::array<int8_t, 8> kRightQuarterBankedHelixSupportHeights = { 0, 0, 0, 0, 0, 0, 0, 0 };
+
+    static constexpr uint64_t kLeftQuarterHelixLargeUpSpriteMap = 0b01010001010101010100010100010101000101000101010001010001;
+    static constexpr uint64_t kRightQuarterHelixLargeUpSpriteMap = 0b01010001010001010100010100010101000101000101010001010101;
+    static constexpr uint64_t kLeftQuarterBankedHelixLargeUpSpriteMap
+        = 0b01010001010101111100010100011111001111001101010001010011;
+    static constexpr uint64_t kRightQuarterBankedHelixLargeUpSpriteMap
+        = 0b01010001010011111100111100111111000101000101010001010101;
+
     static ImageId GetTrackColour(PaintSession& session)
     {
         if (session.TrackColours == ConstructionMarker)
@@ -14981,7 +14993,46 @@ namespace OpenRCT2::HybridRC
                 return Track25DegDownBrakes;
             case TrackElemType::diagDown25Brakes:
                 return TrackDiag25DegDownBrakes;
-
+            case TrackElemType::leftQuarterHelixLargeUp:
+                return trackPaintLeftQuarterHelixLargeUp<
+                    SPR_TRACKS_HYBRID_TRACK_QUARTER_HELIX_LEFT, kLeftQuarterHelixLargeUpSpriteMap, true,
+                    kLeftQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterTurn5TilesWide, kTunnelGroup, false,
+                    true>;
+            case TrackElemType::rightQuarterHelixLargeUp:
+                return trackPaintRightQuarterHelixLargeUp<
+                    SPR_TRACKS_HYBRID_TRACK_QUARTER_HELIX_RIGHT, kRightQuarterHelixLargeUpSpriteMap, true,
+                    kRightQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterTurn5TilesWide, kTunnelGroup,
+                    false, true>;
+            case TrackElemType::leftQuarterHelixLargeDown:
+                return trackPaintRightQuarterHelixLargeUp<
+                    SPR_TRACKS_HYBRID_TRACK_QUARTER_HELIX_RIGHT, kRightQuarterHelixLargeUpSpriteMap, true,
+                    kRightQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterTurn5TilesWide, kTunnelGroup,
+                    true, true>;
+            case TrackElemType::rightQuarterHelixLargeDown:
+                return trackPaintLeftQuarterHelixLargeUp<
+                    SPR_TRACKS_HYBRID_TRACK_QUARTER_HELIX_LEFT, kLeftQuarterHelixLargeUpSpriteMap, true,
+                    kLeftQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterTurn5TilesWide, kTunnelGroup, true,
+                    true>;
+            case TrackElemType::leftQuarterBankedHelixLargeUp:
+                return trackPaintLeftQuarterHelixLargeUp<
+                    SPR_TRACKS_HYBRID_TRACK_QUARTER_HELIX_LEFT_BANKED, kLeftQuarterBankedHelixLargeUpSpriteMap, true,
+                    kLeftQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterTurn5TilesWide, kTunnelGroup,
+                    false, true>;
+            case TrackElemType::rightQuarterBankedHelixLargeUp:
+                return trackPaintRightQuarterHelixLargeUp<
+                    SPR_TRACKS_HYBRID_TRACK_QUARTER_HELIX_RIGHT_BANKED, kRightQuarterBankedHelixLargeUpSpriteMap, true,
+                    kRightQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterTurn5TilesWide,
+                    kTunnelGroup, false, true>;
+            case TrackElemType::leftQuarterBankedHelixLargeDown:
+                return trackPaintRightQuarterHelixLargeUp<
+                    SPR_TRACKS_HYBRID_TRACK_QUARTER_HELIX_RIGHT_BANKED, kRightQuarterBankedHelixLargeUpSpriteMap, true,
+                    kRightQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterTurn5TilesWide,
+                    kTunnelGroup, true, true>;
+            case TrackElemType::rightQuarterBankedHelixLargeDown:
+                return trackPaintLeftQuarterHelixLargeUp<
+                    SPR_TRACKS_HYBRID_TRACK_QUARTER_HELIX_LEFT_BANKED, kLeftQuarterBankedHelixLargeUpSpriteMap, true,
+                    kLeftQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterTurn5TilesWide, kTunnelGroup,
+                    true, true>;
             default:
                 return TrackPaintFunctionDummy;
         }
