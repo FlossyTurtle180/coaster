@@ -165,14 +165,16 @@ namespace OpenRCT2::Scripting
 
         void box(int32_t x, int32_t y, int32_t width, int32_t height)
         {
-            Drawing::Rectangle::fillInset(_rt, { x, y, x + width - 1, y + height - 1 }, { static_cast<Drawing::Colour>(_colour.value_or(0)) });
+            Drawing::Rectangle::fillInset(
+                _rt, { x, y, x + width - 1, y + height - 1 }, { static_cast<Drawing::Colour>(_colour.value_or(0)) });
         }
 
         void well(int32_t x, int32_t y, int32_t width, int32_t height)
         {
             Drawing::Rectangle::fillInset(
                 _rt, { x, y, x + width - 1, y + height - 1 }, { static_cast<Drawing::Colour>(_colour.value_or(0)) },
-                Drawing::Rectangle::BorderStyle::inset, Drawing::Rectangle::FillBrightness::light, Drawing::Rectangle::FillMode::dontLightenWhenInset);
+                Drawing::Rectangle::BorderStyle::inset, Drawing::Rectangle::FillBrightness::light,
+                Drawing::Rectangle::FillMode::dontLightenWhenInset);
         }
 
         void clear()
