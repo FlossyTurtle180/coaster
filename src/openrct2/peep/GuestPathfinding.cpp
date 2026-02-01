@@ -166,14 +166,9 @@ namespace OpenRCT2::PathFinding
      * Gets the next station a guest would exit at when boarding a transport ride.
      * For continuous circuit it returns the next station in index order (wrapping around).
      * For 2-station shuttle it returns the other station.
-     * For 3+ station shuttle it returns nullopt... It's not supported due to the train's direction ambiguity.
      */
     static std::optional<StationIndex> GetNextStationForTransport(const Ride& ride, StationIndex entranceStation)
     {
-        // Skip 3+ station shuttles
-        if (ride.mode == RideMode::shuttle && ride.numStations > 2)
-            return std::nullopt;
-
         uint8_t curIdx = entranceStation.ToUnderlying();
 
         // Handle 2-station shuttle
