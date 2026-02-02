@@ -1766,6 +1766,9 @@ enum : StringId
 
     STR_ACTION_PATH_DRAG_AREA = 7013,
 
+    STR_QUARTER_HELIX_UP = 7027,
+    STR_QUARTER_HELIX_DOWN = 7028,
+
     // Have to include resource strings (from scenarios and objects) for the time being now that language is partially working
     /* MAX_STR_COUNT = 32768 */ // MAX_STR_COUNT - upper limit for number of strings, not the current count strings
 };
