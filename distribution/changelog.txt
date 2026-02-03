@@ -1,5 +1,7 @@
 0.4.32 (in development)
 ------------------------------------------------------------------------
+- Fix: [#25919] Path drag tool error sound stacks when placement fails.
+- Fix: [#25926] Path drag tool shows cost for single tile instead of total.
 
 0.4.31 (2026-02-01)
 ------------------------------------------------------------------------
