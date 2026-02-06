@@ -479,8 +479,7 @@ namespace OpenRCT2::Ui::Windows
 
     void WindowDropdownShowCustom(
         const ScreenCoordsXY& screenPos, int32_t extraY, ColourWithFlags colour, uint8_t flags,
-        Dropdown::CellDrawFunction drawFunction, int32_t numItems,
-        int32_t itemWidth, int32_t itemHeight, int32_t numColumns)
+        Dropdown::CellDrawFunction drawFunction, int32_t numItems, int32_t itemWidth, int32_t itemHeight, int32_t numColumns)
     {
         // Fall back to image internals
         WindowDropdownShowImage(screenPos, extraY, colour, flags, numItems, itemWidth, itemHeight, numColumns);
