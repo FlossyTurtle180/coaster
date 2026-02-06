@@ -90,15 +90,8 @@ namespace OpenRCT2::Ui::Windows
 
         void drawItem(RenderTarget& rt, ScreenCoordsXY screenCoords, int32_t i)
         {
-            int32_t highlightedIndex = gDropdown.highlightedIndex;
-            bool highlighted = (i == highlightedIndex);
-
-            if (highlighted)
-            {
-                // Darken the cell's background slightly when highlighted
-                const ScreenCoordsXY rightBottom = screenCoords + ScreenCoordsXY{ ItemWidth - 1, ItemHeight - 1 };
-                Rectangle::filter(rt, { screenCoords, rightBottom }, FilterPaletteID::paletteDarken3);
-            }
+            const int32_t highlightedIndex = gDropdown.highlightedIndex;
+            const bool highlighted = (i == highlightedIndex);
 
             const auto& item = gDropdown.items[i];
             switch (item.type)
@@ -185,6 +178,8 @@ namespace OpenRCT2::Ui::Windows
         {
             drawWidgets(rt);
 
+            int32_t highlightedIndex = gDropdown.highlightedIndex;
+
             for (int32_t i = 0; i < gDropdown.numItems; i++)
             {
                 ScreenCoordsXY cellCoords;
@@ -196,13 +191,25 @@ namespace OpenRCT2::Ui::Windows
                 ScreenCoordsXY screenCoords = windowPos
                     + ScreenCoordsXY{ 2 + (cellCoords.x * ItemWidth), 2 + (cellCoords.y * ItemHeight) };
 
+                bool highlighted = (i == highlightedIndex);
+                if (highlighted)
+                {
+                    // Darken the cell's background slightly when highlighted
+                    const ScreenCoordsXY rightBottom = screenCoords + ScreenCoordsXY{ ItemWidth - 1, ItemHeight - 1 };
+                    Rectangle::filter(rt, { screenCoords, rightBottom }, FilterPaletteID::paletteDarken3);
+                }
+
                 if (gDropdown.items[i].isSeparator())
                 {
                     drawSeparator(rt, screenCoords);
                 }
                 else if (gDropdown.cellDrawFunction.has_value())
                 {
-                    gDropdown.cellDrawFunction.value()(rt, screenCoords, i);
+                    RenderTarget clippedRT;
+                    if (ClipRenderTarget(clippedRT, rt, screenCoords, ItemWidth, ItemHeight))
+                    {
+                        gDropdown.cellDrawFunction.value()(clippedRT, screenCoords, i);
+                    }
                 }
                 else
                 {

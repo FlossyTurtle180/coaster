@@ -59,8 +59,8 @@ namespace OpenRCT2::Ui::Windows
         const ScreenCoordsXY& screenPos, int32_t extray, ColourWithFlags colour, uint8_t flags, int32_t numItems,
         int32_t itemWidth, int32_t itemHeight, int32_t numColumns);
     void WindowDropdownShowCustom(
-        const ScreenCoordsXY& screenPos, int32_t extray, ColourWithFlags colour, uint8_t flags, Dropdown::CellDrawFunction drawFunction,
-        int32_t numItems, int32_t itemWidth, int32_t itemHeight, int32_t numColumns);
+        const ScreenCoordsXY& screenPos, int32_t extraY, ColourWithFlags colour, uint8_t flags,
+        Dropdown::CellDrawFunction drawFunction, int32_t numItems, int32_t itemWidth, int32_t itemHeight, int32_t numColumns);
 
     void WindowDropdownClose();
 
