@@ -646,8 +646,8 @@ namespace OpenRCT2::Ui::Windows
     struct EntranceTypeLabel
     {
         ObjectEntryIndex EntranceTypeId;
+        ImageIndex ImageId;
         StringId LabelId;
-        u8string_view LabelString;
     };
 
     class RideWindow final : public Window
@@ -2132,16 +2132,18 @@ namespace OpenRCT2::Ui::Windows
 
             for (ObjectEntryIndex i = 0; i < kMaxStationObjects; i++)
             {
-                auto stationObj = objManager.GetLoadedObject<StationObject>(i);
-                if (stationObj != nullptr)
-                {
-                    auto name = stationObj->NameStringId;
-                    _entranceDropdownData.push_back({ i, name, u8string_view{ ls.GetString(name) } });
-                }
+                auto* stationObj = objManager.GetLoadedObject<StationObject>(i);
+                if (stationObj == nullptr)
+                    continue;
+
+                _entranceDropdownData.push_back({ i, stationObj->BaseImageId, stationObj->NameStringId });
             }
 
             std::sort(_entranceDropdownData.begin(), _entranceDropdownData.end(), [](auto& a, auto& b) {
-                return a.LabelString.compare(b.LabelString) < 0;
+                auto& ls = GetContext()->GetLocalisationService();
+                u8string_view stringA = ls.GetString(a.LabelId);
+                u8string_view stringB = ls.GetString(b.LabelId);
+                return stringA.compare(stringB) < 0;
             });
 
             _entranceDropdownDataLanguage = ls.GetCurrentLanguage();
@@ -2149,22 +2151,40 @@ namespace OpenRCT2::Ui::Windows
 
         void ShowEntranceStyleDropdown()
         {
-            auto dropdownWidget = &widgets[WIDX_ENTRANCE_STYLE_DROPDOWN] - 1;
-            auto ride = GetRide(rideId);
+            auto& dropdownWidget = widgets[WIDX_ENTRANCE_STYLE_DROPDOWN - 1];
+            auto* ride = GetRide(rideId);
 
             PopulateEntranceStyleDropdown();
 
             for (size_t i = 0; i < _entranceDropdownData.size(); i++)
             {
-                gDropdown.items[i] = Dropdown::MenuLabel(_entranceDropdownData[i].LabelId);
+                auto& item = _entranceDropdownData[i];
+                gDropdown.items[i] = Dropdown::ImageItem(ImageId(item.ImageId), item.LabelId);
                 if (_entranceDropdownData[i].EntranceTypeId == ride->entranceStyle)
                     gDropdown.items[i].setChecked(true);
             }
 
-            WindowDropdownShowTextCustomWidth(
-                { windowPos.x + dropdownWidget->left, windowPos.y + dropdownWidget->top }, dropdownWidget->height(), colours[1],
-                0, Dropdown::Flag::StayOpen, _entranceDropdownData.size(),
-                widgets[WIDX_ENTRANCE_STYLE_DROPDOWN].right - dropdownWidget->left);
+            const auto previewWidth = 65;
+            const auto previewHeight = 60;
+
+            auto drawingFunction = [this](Drawing::RenderTarget& rt, ScreenCoordsXY screenCoords, int32_t i) {
+                auto& objManager = GetContext()->GetObjectManager();
+
+                auto stationObjectIndex = _entranceDropdownData[i].EntranceTypeId;
+                auto* stationObj = objManager.GetLoadedObject<StationObject>(stationObjectIndex);
+                if (stationObj == nullptr)
+                    return;
+
+                stationObj->DrawPreview(rt, previewWidth, previewHeight);
+            };
+
+            auto itemsPerRow = DropdownGetAppropriateImageDropdownItemsPerRow(std::size(_entranceDropdownData));
+            WindowDropdownShowCustom(
+                windowPos + ScreenCoordsXY{ dropdownWidget.left, dropdownWidget.top }, dropdownWidget.height(), colours[1],
+                Dropdown::Flag::StayOpen, drawingFunction, std::size(_entranceDropdownData), previewWidth, previewHeight,
+                itemsPerRow);
+
+            gDropdown.hasTooltips = true;
         }
 
         void MainOnMouseDown(WidgetIndex widgetIndex)
