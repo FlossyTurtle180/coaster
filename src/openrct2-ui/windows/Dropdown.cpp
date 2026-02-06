@@ -200,6 +200,10 @@ namespace OpenRCT2::Ui::Windows
                 {
                     drawSeparator(rt, screenCoords);
                 }
+                else if (gDropdown.cellDrawFunction.has_value())
+                {
+                    gDropdown.cellDrawFunction.value()(rt, screenCoords, i);
+                }
                 else
                 {
                     drawItem(rt, screenCoords, i);
@@ -426,6 +430,8 @@ namespace OpenRCT2::Ui::Windows
         copyItemsToGlobal(items);
         WindowDropdownShowTextCustomWidth(
             screenPos, extray, colour, custom_height, flags, items.size(), width, prefRowsPerColumn);
+
+        gDropdown.cellDrawFunction = std::nullopt;
     }
 
     /**
@@ -460,6 +466,19 @@ namespace OpenRCT2::Ui::Windows
         {
             w->setImageItems(screenPos, extray, colour, numItems, itemWidth, itemHeight, numColumns);
         }
+
+        gDropdown.cellDrawFunction = std::nullopt;
+    }
+
+    void WindowDropdownShowCustom(
+        const ScreenCoordsXY& screenPos, int32_t extraY, ColourWithFlags colour, uint8_t flags,
+        Dropdown::CellDrawFunction drawFunction, int32_t numItems,
+        int32_t itemWidth, int32_t itemHeight, int32_t numColumns)
+    {
+        // Fall back to image internals
+        WindowDropdownShowImage(screenPos, extraY, colour, flags, numItems, itemWidth, itemHeight, numColumns);
+
+        gDropdown.cellDrawFunction = drawFunction;
     }
 
     void WindowDropdownClose()
