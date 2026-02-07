@@ -2139,8 +2139,7 @@ namespace OpenRCT2::Ui::Windows
                 _entranceDropdownData.push_back({ i, stationObj->BaseImageId, stationObj->NameStringId });
             }
 
-            std::sort(_entranceDropdownData.begin(), _entranceDropdownData.end(), [](auto& a, auto& b) {
-                auto& ls = GetContext()->GetLocalisationService();
+            std::sort(_entranceDropdownData.begin(), _entranceDropdownData.end(), [&ls](auto& a, auto& b) {
                 u8string_view stringA = ls.GetString(a.LabelId);
                 u8string_view stringB = ls.GetString(b.LabelId);
                 return stringA.compare(stringB) < 0;
