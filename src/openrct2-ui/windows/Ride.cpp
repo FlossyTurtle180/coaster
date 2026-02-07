@@ -2164,8 +2164,8 @@ namespace OpenRCT2::Ui::Windows
                     gDropdown.items[i].setChecked(true);
             }
 
-            const auto previewWidth = 65;
-            const auto previewHeight = 60;
+            const auto previewWidth = 70;
+            const auto previewHeight = 45;
 
             auto drawingFunction = [this](Drawing::RenderTarget& rt, ScreenCoordsXY screenCoords, int32_t i) {
                 auto& objManager = GetContext()->GetObjectManager();
