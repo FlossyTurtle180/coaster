@@ -2177,11 +2177,12 @@ namespace OpenRCT2::Ui::Windows
                 stationObj->DrawPreview(rt, previewWidth, previewHeight);
             };
 
-            auto itemsPerRow = DropdownGetAppropriateImageDropdownItemsPerRow(std::size(_entranceDropdownData));
+            auto numItems = static_cast<uint32_t>(std::size(_entranceDropdownData));
+            auto itemsPerRow = DropdownGetAppropriateImageDropdownItemsPerRow(numItems);
+
             WindowDropdownShowCustom(
                 windowPos + ScreenCoordsXY{ dropdownWidget.left, dropdownWidget.top }, dropdownWidget.height(), colours[1],
-                Dropdown::Flag::StayOpen, drawingFunction, std::size(_entranceDropdownData), previewWidth, previewHeight,
-                itemsPerRow);
+                Dropdown::Flag::StayOpen, drawingFunction, numItems, previewWidth, previewHeight, itemsPerRow);
 
             gDropdown.hasTooltips = true;
         }
