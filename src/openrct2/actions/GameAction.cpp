@@ -318,7 +318,7 @@ namespace OpenRCT2::GameActions
             // Script hooks may now have changed the game action result...
         }
 #endif
-        if (result.error == Status::ok)
+        if (result.error  ==  Status::ok)
         {
             if (topLevel)
             {
