@@ -10,10 +10,12 @@
 #pragma once
 
 #include <array>
+#include <functional>
 #include <openrct2-ui/UiStringIds.h>
 #include <openrct2/core/EnumUtils.hpp>
 #include <openrct2/core/StringTypes.h>
 #include <openrct2/interface/Window.h>
+#include <optional>
 #include <span>
 
 struct ImageId;
@@ -32,6 +34,9 @@ namespace OpenRCT2::Dropdown
     constexpr int32_t kItemsMaxSize = 512;
 
     struct DropdownState;
+
+    using CellDrawFunction = std::function<void(Drawing::RenderTarget&, ScreenCoordsXY, int32_t)>;
+
 } // namespace OpenRCT2::Dropdown
 
 namespace OpenRCT2::Ui::Windows
@@ -52,8 +57,11 @@ namespace OpenRCT2::Ui::Windows
         std::span<const Dropdown::Item> items, int32_t width, size_t prefRowsPerColumn = 0);
 
     void WindowDropdownShowImage(
-        int32_t x, int32_t y, int32_t extray, ColourWithFlags colour, uint8_t flags, int32_t numItems, int32_t itemWidth,
-        int32_t itemHeight, int32_t numColumns);
+        const ScreenCoordsXY& screenPos, int32_t extray, ColourWithFlags colour, uint8_t flags, int32_t numItems,
+        int32_t itemWidth, int32_t itemHeight, int32_t numColumns);
+    void WindowDropdownShowCustom(
+        const ScreenCoordsXY& screenPos, int32_t extraY, ColourWithFlags colour, uint8_t flags,
+        Dropdown::CellDrawFunction drawFunction, int32_t numItems, int32_t itemWidth, int32_t itemHeight, int32_t numColumns);
 
     void WindowDropdownClose();
 
@@ -86,7 +94,7 @@ namespace OpenRCT2::Dropdown
     enum class ItemType
     {
         /**
-         * Regular label with padding at the left. Will get marked with » if selected.
+         * Regular label with padding on the left. Will get marked with » if selected.
          */
         regular,
         /**
@@ -203,6 +211,8 @@ namespace OpenRCT2::Dropdown
         int32_t lastTooltipHover{};
         int32_t highlightedIndex{};
         int32_t defaultIndex{};
+
+        std::optional<CellDrawFunction> cellDrawFunction;
     };
 
     template<int N>

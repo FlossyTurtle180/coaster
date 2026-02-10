@@ -48,7 +48,7 @@ namespace OpenRCT2
 
     void StationObject::DrawPreview(Drawing::RenderTarget& rt, int32_t width, int32_t height) const
     {
-        auto screenCoords = ScreenCoordsXY{ width / 2, (height / 2) + 16 };
+        auto screenCoords = ScreenCoordsXY{ width / 2, (height / 2) - 8 };
 
         auto colour0 = Drawing::Colour::lightBlue;
         auto colour1 = Drawing::Colour::bordeauxRed;
