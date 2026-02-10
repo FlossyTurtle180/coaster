@@ -24,6 +24,11 @@ static constexpr TunnelGroup kTunnelGroup = TunnelGroup::Standard;
 
 namespace OpenRCT2::SingleRailRC
 {
+    static constexpr std::array<int8_t, 8> kLeftQuarterHelixSupportHeights = { 4, 4, 3, 3, 6, 7, 7, 6 };
+    static constexpr std::array<int8_t, 8> kRightQuarterHelixSupportHeights = { 3, 3, 4, 4, 6, 7, 7, 6 };
+    static constexpr std::array<int8_t, 8> kLeftQuarterBankedHelixSupportHeights = { 4, 4, 4, 4, 6, 7, 7, 6 };
+    static constexpr std::array<int8_t, 8> kRightQuarterBankedHelixSupportHeights = { 4, 4, 4, 4, 6, 7, 7, 6 };
+
     static void TrackFlat(
         PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
         const TrackElement& trackElement, SupportType supportType)
@@ -20382,6 +20387,46 @@ namespace OpenRCT2::SingleRailRC
                 return Track25DegDownBrakes;
             case TrackElemType::diagDown25Brakes:
                 return TrackDiag25DegDownBrakes;
+            case TrackElemType::leftQuarterHelixLargeUp:
+                return trackPaintLeftQuarterHelixLargeUp<
+                    SPR_TRACKS_SINGLE_RAIL_TRACK_QUARTER_HELIX_LEFT, kLeftQuarterHelixLargeUpSpriteMap, false,
+                    kLeftQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterHelixLargeUp, kTunnelGroup, false,
+                    false>;
+            case TrackElemType::rightQuarterHelixLargeUp:
+                return trackPaintRightQuarterHelixLargeUp<
+                    SPR_TRACKS_SINGLE_RAIL_TRACK_QUARTER_HELIX_RIGHT, kRightQuarterHelixLargeUpSpriteMap, false,
+                    kRightQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterHelixLargeUp, kTunnelGroup, false,
+                    false>;
+            case TrackElemType::leftQuarterHelixLargeDown:
+                return trackPaintRightQuarterHelixLargeUp<
+                    SPR_TRACKS_SINGLE_RAIL_TRACK_QUARTER_HELIX_RIGHT, kRightQuarterHelixLargeUpSpriteMap, false,
+                    kRightQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterHelixLargeUp, kTunnelGroup, true,
+                    false>;
+            case TrackElemType::rightQuarterHelixLargeDown:
+                return trackPaintLeftQuarterHelixLargeUp<
+                    SPR_TRACKS_SINGLE_RAIL_TRACK_QUARTER_HELIX_LEFT, kLeftQuarterHelixLargeUpSpriteMap, false,
+                    kLeftQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterHelixLargeUp, kTunnelGroup, true,
+                    false>;
+            case TrackElemType::leftQuarterBankedHelixLargeUp:
+                return trackPaintLeftQuarterHelixLargeUp<
+                    SPR_TRACKS_SINGLE_RAIL_TRACK_QUARTER_HELIX_LEFT_BANKED, kLeftQuarterBankedHelixLargeUpSpriteMap, false,
+                    kLeftQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterHelixLargeUp, kTunnelGroup,
+                    false, false>;
+            case TrackElemType::rightQuarterBankedHelixLargeUp:
+                return trackPaintRightQuarterHelixLargeUp<
+                    SPR_TRACKS_SINGLE_RAIL_TRACK_QUARTER_HELIX_RIGHT_BANKED, kRightQuarterBankedHelixLargeUpSpriteMap, false,
+                    kRightQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterHelixLargeUp, kTunnelGroup,
+                    false, false>;
+            case TrackElemType::leftQuarterBankedHelixLargeDown:
+                return trackPaintRightQuarterHelixLargeUp<
+                    SPR_TRACKS_SINGLE_RAIL_TRACK_QUARTER_HELIX_RIGHT_BANKED, kRightQuarterBankedHelixLargeUpSpriteMap, false,
+                    kRightQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterHelixLargeUp, kTunnelGroup,
+                    true, false>;
+            case TrackElemType::rightQuarterBankedHelixLargeDown:
+                return trackPaintLeftQuarterHelixLargeUp<
+                    SPR_TRACKS_SINGLE_RAIL_TRACK_QUARTER_HELIX_LEFT_BANKED, kLeftQuarterBankedHelixLargeUpSpriteMap, false,
+                    kLeftQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterHelixLargeUp, kTunnelGroup,
+                    true, false>;
             default:
                 return TrackPaintFunctionDummy;
         }

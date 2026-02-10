@@ -1,6 +1,7 @@
 0.4.32 (in development)
 ------------------------------------------------------------------------
 - Feature: [#22704] Rides can be made invisible more easily.
+- Improved: [#25314] Add unbanked and banked quarter helices to the Alpine, Corkscrew, Giga, Hybrid, Looping, Mine Ride, Mini, Single Rail, Stand Up and Twister track types.
 - Improved: [#25941] The command line sprite build command is now faster.
 - Fix: [#14686, #23996, #25981] Preview images from different windows overwrite each other when using OpenGL.
 - Fix: [#25237] Wrong colours on the Knight costume.

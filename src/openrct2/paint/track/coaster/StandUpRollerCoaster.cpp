@@ -59,6 +59,11 @@ static constexpr const uint32_t kStandupRCDiagBlockBrakeImages[2][kNumOrthogonal
     },
 };
 
+static constexpr std::array<int8_t, 8> kLeftQuarterHelixSupportHeights = { 4, 4, 2, 0, 4, 8, 8, 4 };
+static constexpr std::array<int8_t, 8> kRightQuarterHelixSupportHeights = { 2, 0, 4, 4, 6, 8, 8, 4 };
+static constexpr std::array<int8_t, 8> kLeftQuarterBankedHelixSupportHeights = { 0, 4, 5, 4, 10, 8, 7, 8 };
+static constexpr std::array<int8_t, 8> kRightQuarterBankedHelixSupportHeights = { 5, 5, 4, 0, 8, 6, 8, 10 };
+
 /** rct2: 0x008A7114 */
 static void StandUpRCTrackFlat(
     PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
@@ -18883,6 +18888,50 @@ TrackPaintFunction GetTrackPaintFunctionStandUpRC(TrackElemType trackType)
             return StandUpRCTrackLeftLargeZeroGRollDown;
         case TrackElemType::rightLargeZeroGRollDown:
             return StandUpRCTrackRightLargeZeroGRollDown;
+
+        // Quarter helices
+        case TrackElemType::leftQuarterHelixLargeUp:
+            return trackPaintLeftQuarterHelixLargeUp<
+                SPR_TRACKS_STANDUP_TRACK_QUARTER_HELIX_LEFT, kLeftQuarterHelixLargeUpSpriteMap, false,
+                kLeftQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterHelixLargeUp, kTunnelGroup, false,
+                false>;
+        case TrackElemType::rightQuarterHelixLargeUp:
+            return trackPaintRightQuarterHelixLargeUp<
+                SPR_TRACKS_STANDUP_TRACK_QUARTER_HELIX_RIGHT, kRightQuarterHelixLargeUpSpriteMap, false,
+                kRightQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterHelixLargeUp, kTunnelGroup, false,
+                false>;
+        case TrackElemType::leftQuarterHelixLargeDown:
+            return trackPaintRightQuarterHelixLargeUp<
+                SPR_TRACKS_STANDUP_TRACK_QUARTER_HELIX_RIGHT, kRightQuarterHelixLargeUpSpriteMap, false,
+                kRightQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterHelixLargeUp, kTunnelGroup, true,
+                false>;
+        case TrackElemType::rightQuarterHelixLargeDown:
+            return trackPaintLeftQuarterHelixLargeUp<
+                SPR_TRACKS_STANDUP_TRACK_QUARTER_HELIX_LEFT, kLeftQuarterHelixLargeUpSpriteMap, false,
+                kLeftQuarterHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterHelixLargeUp, kTunnelGroup, true,
+                false>;
+
+        // Banked quarter helices
+        case TrackElemType::leftQuarterBankedHelixLargeUp:
+            return trackPaintLeftQuarterHelixLargeUp<
+                SPR_TRACKS_STANDUP_TRACK_QUARTER_HELIX_LEFT_BANKED, kLeftQuarterBankedHelixLargeUpSpriteMap, false,
+                kLeftQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterHelixLargeUp, kTunnelGroup, false,
+                false>;
+        case TrackElemType::rightQuarterBankedHelixLargeUp:
+            return trackPaintRightQuarterHelixLargeUp<
+                SPR_TRACKS_STANDUP_TRACK_QUARTER_HELIX_RIGHT_BANKED, kRightQuarterBankedHelixLargeUpSpriteMap, false,
+                kRightQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterHelixLargeUp, kTunnelGroup,
+                false, false>;
+        case TrackElemType::leftQuarterBankedHelixLargeDown:
+            return trackPaintRightQuarterHelixLargeUp<
+                SPR_TRACKS_STANDUP_TRACK_QUARTER_HELIX_RIGHT_BANKED, kRightQuarterBankedHelixLargeUpSpriteMap, false,
+                kRightQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kRightQuarterHelixLargeUp, kTunnelGroup,
+                true, false>;
+        case TrackElemType::rightQuarterBankedHelixLargeDown:
+            return trackPaintLeftQuarterHelixLargeUp<
+                SPR_TRACKS_STANDUP_TRACK_QUARTER_HELIX_LEFT_BANKED, kLeftQuarterBankedHelixLargeUpSpriteMap, false,
+                kLeftQuarterBankedHelixSupportHeights, OpenRCT2::BlockedSegments::kLeftQuarterHelixLargeUp, kTunnelGroup, true,
+                false>;
 
         default:
             return TrackPaintFunctionDummy;
