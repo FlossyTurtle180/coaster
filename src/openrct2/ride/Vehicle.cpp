@@ -2053,7 +2053,17 @@ void Vehicle::UpdateHandleWaterSplash() const
     const auto* rideEntry = GetRideEntry();
     auto trackType = GetTrackType();
 
-    if (!rideEntry->flags.has(RideEntryFlag::playSplashSound) && rideEntry->flags.has(RideEntryFlag::playSplashSoundSlide))
+    if (rideEntry->flags.has(RideEntryFlag::playSplashSound))
+    {
+        if (trackType == TrackElemType::down25ToFlat)
+        {
+            if (track_progress == 12)
+            {
+                vehicle_update_play_water_splash_sound();
+            }
+        }
+    }
+    else if (rideEntry->flags.has(RideEntryFlag::playSplashSoundSlide))
     {
         if (IsHead())
         {
@@ -2073,16 +2083,6 @@ void Vehicle::UpdateHandleWaterSplash() const
                         vehicle_update_play_water_splash_sound();
                     }
                 }
-            }
-        }
-    }
-    else
-    {
-        if (trackType == TrackElemType::down25ToFlat)
-        {
-            if (track_progress == 12)
-            {
-                vehicle_update_play_water_splash_sound();
             }
         }
     }
