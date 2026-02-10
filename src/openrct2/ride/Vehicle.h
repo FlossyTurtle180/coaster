@@ -152,8 +152,16 @@ struct Vehicle : EntityBase
         int16_t current_time;
         struct
         {
-            int8_t ferris_wheel_var_0;
-            int8_t ferris_wheel_var_1;
+            /**
+             * Controls when the rotation should be accelerating, decelerating or at constant speed. Ranges from 8 (coming out
+             * of a standstill) to -8 (stopping for guests to get in/off), 3 indicates constant speed.
+             */
+            int8_t ferrisWheelRotationPhase;
+            /**
+             * Countdown that controls when the current animation frame should update, ranges from 8 to 0. The closer
+             * ferrisWheelRotationPhase is to 3, the faster the animation frame changes.
+             */
+            int8_t ferrisWheelTimer;
         };
         int16_t rider_speed_preference;
     };
@@ -163,7 +171,12 @@ struct Vehicle : EntityBase
         int16_t crash_z;
     };
     Status status;
-    uint8_t sub_state;
+    union
+    {
+        uint8_t sub_state;
+        // Index of the last animation frame the Ferris Wheel stopped at for guests to get in or off
+        uint8_t ferrisWheelLastStopFrame;
+    };
     EntityId peep[32];
     OpenRCT2::Drawing::Colour peep_tshirt_colours[32];
     uint8_t num_seats;
